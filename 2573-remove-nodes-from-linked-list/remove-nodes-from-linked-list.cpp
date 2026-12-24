@@ -1,0 +1,48 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* reverse(ListNode* head){
+        ListNode* prev = NULL;
+        ListNode* curr = head;
+        while(curr != NULL){
+            ListNode* fwd = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = fwd;
+        }
+        return prev;
+    }
+    ListNode* removeNodes(ListNode* head) {
+                
+                stack<ListNode*> st;
+                ListNode* temp = head;
+                while(temp != NULL){ 
+                    // pop push
+                    while(st.size() > 0 and st.top()->val < temp->val) st.pop();
+                    
+                    st.push(temp);
+                    temp= temp->next;
+
+                }
+                ListNode* n = new ListNode(-1);
+                temp = n;
+                while(st.size() > 0){
+                   ListNode* top = st.top();
+                   st.pop();
+                   temp->next = top;
+                   temp = top;
+                   
+                }
+                temp->next = NULL;
+                return reverse(n->next);
+    }
+};
